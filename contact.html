@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты · Амир & Лейла</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #8B6914;
+    --cream: #FAF7F2;
+    --dark: #1A1208;
+    --muted: #6B5B3E;
+    --border: rgba(201,169,110,0.3);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background: var(--dark); color: #F5ECD7; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(26,18,8,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: rgba(245,236,215,0.45); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+  .page-hero {
+    padding: 12rem 2rem 6rem;
+    text-align: center; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, #2C1F0A 0%, #1A1208 100%);
+  }
+  .page-hero-bg-text {
+    position: absolute; font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(8rem, 20vw, 16rem); font-weight: 300;
+    color: rgba(201,169,110,0.04); top: 50%; left: 50%;
+    transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none;
+  }
+  .page-hero-tag { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; position: relative; z-index: 2; }
+  .page-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300; color: #F5ECD7;
+    position: relative; z-index: 2;
+    animation: fadeUp 1s ease both;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
+
+  .section-tag { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 300; text-align: center; color: #F5ECD7; margin-bottom: 1.5rem; }
+  .section-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto 3rem; }
+
+  /* INFO */
+  .info-section { padding: 6rem 2rem; }
+  .info-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .info-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--gold-light);
+    margin-bottom: 2rem; padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+  }
+  .info-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+  .info-icon { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(201,169,110,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold); font-size: 0.8rem; }
+  .info-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(201,169,110,0.6); margin-bottom: 0.3rem; }
+  .info-value { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: #F5ECD7; line-height: 1.5; }
+
+  /* MAP PLACEHOLDER */
+  .map-placeholder {
+    height: 200px; border: 1px solid rgba(201,169,110,0.15);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem;
+    background: rgba(201,169,110,0.03); margin-top: 2rem; cursor: pointer;
+    transition: border-color 0.3s;
+  }
+  .map-placeholder:hover { border-color: var(--gold); }
+  .map-placeholder-icon { color: var(--gold); font-size: 1.5rem; }
+  .map-placeholder-text { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(201,169,110,0.5); }
+
+  /* RSVP FORM */
+  .rsvp-section { padding: 6rem 2rem; background: #0D0A04; }
+  .rsvp-inner { max-width: 600px; margin: 0 auto; }
+  .rsvp-intro { text-align: center; margin-bottom: 3rem; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: rgba(245,236,215,0.5); line-height: 1.8; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.5rem; position: relative; }
+  .form-group label { display: block; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(201,169,110,0.6); margin-bottom: 0.6rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: transparent;
+    border: none; border-bottom: 1px solid rgba(201,169,110,0.2);
+    padding: 0.8rem 0; color: #F5ECD7;
+    font-family: 'Montserrat', sans-serif; font-size: 0.85rem;
+    outline: none; transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--dark); }
+  .form-group textarea { resize: none; min-height: 80px; }
+  .attend-choices { display: flex; gap: 1rem; margin-top: 0.6rem; }
+  .attend-choice { flex: 1; }
+  .attend-choice input[type="radio"] { display: none; }
+  .attend-choice label {
+    display: block; text-align: center;
+    padding: 0.8rem; border: 1px solid rgba(201,169,110,0.2);
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,236,215,0.4); cursor: pointer; transition: all 0.3s;
+  }
+  .attend-choice input[type="radio"]:checked + label { border-color: var(--gold); color: var(--gold); }
+  .form-submit {
+    width: 100%; padding: 1.2rem;
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.4s; margin-top: 2rem;
+  }
+  .form-submit:hover { background: var(--gold); color: var(--dark); }
+  .success-msg {
+    display: none; text-align: center; padding: 2rem;
+    border: 1px solid rgba(201,169,110,0.3); margin-top: 2rem;
+  }
+  .success-msg h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .success-msg p { font-size: 0.82rem; color: rgba(245,236,215,0.5); }
+
+  /* DRESS CODE */
+  .dresscode { padding: 6rem 2rem; }
+  .dresscode-grid { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .color-swatch { text-align: center; }
+  .swatch-box {
+    height: 80px; margin-bottom: 0.75rem;
+    border: 1px solid rgba(201,169,110,0.15);
+  }
+  .swatch-name { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,236,215,0.45); }
+
+  footer {
+    background: #0D0A04; padding: 2.5rem;
+    text-align: center; font-size: 0.7rem;
+    color: rgba(245,236,215,0.25); letter-spacing: 0.15em;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+  footer a { color: var(--gold); text-decoration: none; opacity: 0.7; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .revealed { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .info-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .dresscode-grid { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">A & L</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html">История</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+    <li><a href="contact.html" class="active">Контакты</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg-text">Контакты</div>
+  <p class="page-hero-tag">Будьте с нами</p>
+  <h1 class="page-hero-title">Контакты</h1>
+</div>
+
+<!-- INFO -->
+<section class="info-section">
+  <p class="section-tag reveal">Детали события</p>
+  <h2 class="section-title reveal">Информация о Свадьбе</h2>
+  <div class="section-line reveal"></div>
+  <div class="info-grid reveal">
+    <div class="info-block">
+      <h3>Основная Церемония</h3>
+      <div class="info-row">
+        <div class="info-icon">◷</div>
+        <div>
+          <p class="info-label">Время</p>
+          <p class="info-value">16:00 — 18:00</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">◈</div>
+        <div>
+          <p class="info-label">Дата</p>
+          <p class="info-value">15 Августа 2027</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">◉</div>
+        <div>
+          <p class="info-label">Место</p>
+          <p class="info-value">Ташкент, Узбекистан<br>Гранд Зал «Эдем»</p>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <span class="map-placeholder-icon">◎</span>
+        <span class="map-placeholder-text">Посмотреть на карте</span>
+      </div>
+    </div>
+    <div class="info-block">
+      <h3>Свадебный Банкет</h3>
+      <div class="info-row">
+        <div class="info-icon">◷</div>
+        <div>
+          <p class="info-label">Время</p>
+          <p class="info-value">19:00 — 02:00</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">◈</div>
+        <div>
+          <p class="info-label">Дата</p>
+          <p class="info-value">15 Августа 2027</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">◉</div>
+        <div>
+          <p class="info-label">Место</p>
+          <p class="info-value">Ташкент, Узбекистан<br>Банкетный Зал «Эдем»</p>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">✆</div>
+        <div>
+          <p class="info-label">Координатор</p>
+          <p class="info-value">+998 90 000 00 00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRESS CODE -->
+<section class="dresscode">
+  <p class="section-tag reveal">Дресс-код</p>
+  <h2 class="section-title reveal">Рекомендуемые цвета</h2>
+  <div class="section-line reveal"></div>
+  <div class="dresscode-grid reveal">
+    <div class="color-swatch">
+      <div class="swatch-box" style="background: #F5ECD7;"></div>
+      <p class="swatch-name">Слоновая кость</p>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-box" style="background: #C9A96E;"></div>
+      <p class="swatch-name">Золото</p>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-box" style="background: #8B6914;"></div>
+      <p class="swatch-name">Бронза</p>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-box" style="background: #FAF7F2;"></div>
+      <p class="swatch-name">Кремовый</p>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp-section">
+  <p class="section-tag reveal">Подтверждение</p>
+  <h2 class="section-title reveal">Вы Будете Присутствовать?</h2>
+  <div class="section-line reveal"></div>
+  <div class="rsvp-inner">
+    <p class="rsvp-intro reveal">Пожалуйста, заполните форму до 1 июля 2027 года, чтобы подтвердить ваше участие. Нам важно знать, что вы будете рядом в этот особенный день.</p>
+
+    <div id="form-wrap" class="reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" placeholder="Ваше имя" id="fname">
+        </div>
+        <div class="form-group">
+          <label>Фамилия</label>
+          <input type="text" placeholder="Ваша фамилия">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" placeholder="+998 __ ___ __ __">
+      </div>
+      <div class="form-group">
+        <label>Присутствие</label>
+        <div class="attend-choices">
+          <div class="attend-choice">
+            <input type="radio" name="attend" id="yes" value="yes">
+            <label for="yes">Да, буду</label>
+          </div>
+          <div class="attend-choice">
+            <input type="radio" name="attend" id="no" value="no">
+            <label for="no">К сожалению, нет</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Пожелания молодожёнам</label>
+        <textarea placeholder="Ваши добрые слова..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Подтвердить Участие</button>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      <h3>Спасибо!</h3>
+      <p>Ваш ответ получен. Мы с нетерпением ждём встречи с вами!</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:rgba(201,169,110,0.4); margin-bottom:0.5rem;">A &amp; L · 2027</p>
+  <p>© 2027 Свадьба Амира и Лейлы · <a href="https://t.me/WebFlow_TC">TC Digital</a></p>
+</footer>
+
+<script>
+function submitForm() {
+  document.getElementById('form-wrap').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>

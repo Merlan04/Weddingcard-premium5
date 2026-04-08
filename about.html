@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наша История · Амир & Лейла</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #8B6914;
+    --cream: #FAF7F2;
+    --dark: #1A1208;
+    --muted: #6B5B3E;
+    --border: rgba(201,169,110,0.3);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--dark); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,247,242,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold-dark); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding: 12rem 2rem 6rem;
+    background: var(--dark);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, #2C1F0A 0%, #1A1208 100%);
+  }
+  .page-hero-bg-text {
+    position: absolute; font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(8rem, 20vw, 16rem); font-weight: 300;
+    color: rgba(201,169,110,0.04); top: 50%; left: 50%;
+    transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+  .page-hero-tag { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; position: relative; z-index: 2; }
+  .page-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300; color: #F5ECD7;
+    position: relative; z-index: 2;
+    animation: fadeUp 1s ease both;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
+
+  .section-tag { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 300; text-align: center; color: var(--dark); margin-bottom: 1.5rem; }
+  .section-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto 3rem; }
+
+  /* STORY */
+  .story { padding: 6rem 2rem; }
+  .story-intro { max-width: 650px; margin: 0 auto 5rem; text-align: center; }
+  .story-intro p { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; color: var(--muted); line-height: 1.9; }
+
+  .story-chapters { max-width: 900px; margin: 0 auto; }
+  .chapter {
+    display: grid; grid-template-columns: 1fr 80px 1fr;
+    gap: 0; margin-bottom: 5rem; align-items: start;
+  }
+  .chapter:last-child { margin-bottom: 0; }
+  .chapter-num-col {
+    display: flex; flex-direction: column; align-items: center; padding-top: 0.5rem;
+  }
+  .chapter-num {
+    width: 60px; height: 60px; border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold);
+  }
+  .chapter-line { width: 1px; background: var(--border); flex: 1; min-height: 60px; margin-top: 8px; }
+
+  .chapter:nth-child(odd) .chapter-left { text-align: right; padding-right: 3rem; }
+  .chapter:nth-child(odd) .chapter-right { padding-top: 1rem; }
+  .chapter:nth-child(even) .chapter-left { order: 3; padding-left: 3rem; }
+  .chapter:nth-child(even) .chapter-num-col { order: 2; }
+  .chapter:nth-child(even) .chapter-right { order: 1; text-align: right; padding-right: 3rem; padding-top: 1rem; }
+
+  .chapter-date { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .chapter-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; margin-bottom: 1rem; }
+  .chapter-text { font-size: 0.82rem; color: var(--muted); line-height: 2; }
+  .chapter-image {
+    height: 240px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    color: rgba(201,169,110,0.4); font-style: italic;
+    background: linear-gradient(135deg, rgba(201,169,110,0.03) 0%, rgba(201,169,110,0.08) 100%);
+    position: relative;
+  }
+  .chapter-image::before {
+    content: ''; position: absolute; inset: 6px;
+    border: 1px solid rgba(201,169,110,0.1);
+    pointer-events: none;
+  }
+
+  /* VALUES */
+  .values { padding: 6rem 2rem; background: var(--dark); }
+  .values .section-title { color: #F5ECD7; }
+  .values-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .value-item { text-align: center; padding: 3rem 2rem; border: 1px solid rgba(201,169,110,0.15); }
+  .value-icon { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 1.5rem; display: block; }
+  .value-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: #F5ECD7; margin-bottom: 0.75rem; }
+  .value-desc { font-size: 0.78rem; color: rgba(245,236,215,0.4); line-height: 1.9; }
+
+  /* QUOTE */
+  .quote-section { padding: 8rem 2rem; background: var(--cream); text-align: center; }
+  .big-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    font-weight: 300; font-style: italic;
+    color: var(--muted); max-width: 800px; margin: 0 auto;
+    line-height: 1.6; position: relative;
+  }
+  .big-quote::before {
+    content: '"'; font-size: 8rem; color: var(--gold-light);
+    position: absolute; top: -3rem; left: -2rem;
+    font-style: normal; line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  footer {
+    background: #0D0A04; padding: 2.5rem;
+    text-align: center; font-size: 0.7rem;
+    color: rgba(245,236,215,0.25); letter-spacing: 0.15em;
+  }
+  footer a { color: var(--gold); text-decoration: none; opacity: 0.7; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .revealed { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .chapter { grid-template-columns: 40px 1fr; }
+    .chapter:nth-child(even) .chapter-left,
+    .chapter:nth-child(odd) .chapter-left { order: unset; padding: 0; grid-column: 2; text-align: left; }
+    .chapter-num-col { order: unset; grid-column: 1; }
+    .chapter:nth-child(even) .chapter-right,
+    .chapter:nth-child(odd) .chapter-right { grid-column: 2; text-align: left; padding: 1rem 0 0; }
+    .chapter-image { height: 180px; }
+    .values-grid { grid-template-columns: 1fr; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">A & L</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html" class="active">История</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+    <li><a href="contact.html">Контакты</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg-text">История</div>
+  <p class="page-hero-tag" style="animation: fadeUp 0.8s ease both;">Наши Воспоминания</p>
+  <h1 class="page-hero-title">Наша История</h1>
+</div>
+
+<section class="story">
+  <p class="section-tag reveal">С самого начала</p>
+  <h2 class="section-title reveal">Путь двух сердец</h2>
+  <div class="section-line reveal"></div>
+  <div class="story-intro reveal">
+    <p>История двух людей, которые нашли друг друга в огромном мире. История, которая началась с одного взгляда и превратилась в любовь на всю жизнь.</p>
+  </div>
+  <div class="story-chapters">
+    <div class="chapter reveal">
+      <div class="chapter-left">
+        <p class="chapter-date">Осень 2023</p>
+        <h3 class="chapter-title">Первая Встреча</h3>
+        <p class="chapter-text">Всё начинается с одного мгновения. Когда Амир и Лейла встретились впервые, они не подозревали, что этот день изменит их жизни навсегда. Взгляд, улыбка — и уже ничего не было как прежде. Мир вокруг замер на долю секунды.</p>
+      </div>
+      <div class="chapter-num-col">
+        <div class="chapter-num">01</div>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-right">
+        <div class="chapter-image">Момент встречи</div>
+      </div>
+    </div>
+
+    <div class="chapter reveal">
+      <div class="chapter-left">
+        <div class="chapter-image">Первое свидание</div>
+      </div>
+      <div class="chapter-num-col">
+        <div class="chapter-num">02</div>
+        <div class="chapter-line"></div>
+      </div>
+      <div class="chapter-right">
+        <p class="chapter-date">Зима 2023</p>
+        <h3 class="chapter-title">Первое Свидание</h3>
+        <p class="chapter-text">Первое свидание — момент волнения и надежды. Каждое слово казалось важным, каждый взгляд — значимым. В тот день родилось чувство, которое будет расти и развиваться с каждым прожитым вместе днём.</p>
+      </div>
+    </div>
+
+    <div class="chapter reveal">
+      <div class="chapter-left">
+        <p class="chapter-date">Весна 2026</p>
+        <h3 class="chapter-title">Помолвка</h3>
+        <p class="chapter-text">Амир опустился на одно колено. Лейла, с дрожащим сердцем и слезами счастья, сказала «Да». В тот момент два человека стали двумя сердцами с одной мечтой — провести жизнь вместе.</p>
+      </div>
+      <div class="chapter-num-col">
+        <div class="chapter-num">03</div>
+      </div>
+      <div class="chapter-right">
+        <div class="chapter-image">Помолвка</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <p class="section-tag reveal" style="color:var(--gold);">Что нас объединяет</p>
+  <h2 class="section-title reveal">Основа нашей любви</h2>
+  <div class="section-line reveal"></div>
+  <div class="values-grid reveal">
+    <div class="value-item">
+      <span class="value-icon">✦</span>
+      <h3 class="value-name">Доверие</h3>
+      <p class="value-desc">Фундамент, на котором строится наш союз. Мы верим друг другу безоговорочно.</p>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">♡</span>
+      <h3 class="value-name">Любовь</h3>
+      <p class="value-desc">Та самая любовь, которая делает обычные дни особенными, а сложные — преодолимыми.</p>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">◈</span>
+      <h3 class="value-name">Уважение</h3>
+      <p class="value-desc">Мы видим и ценим друг друга такими, какие мы есть — со всеми особенностями и мечтами.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <p class="big-quote reveal">Любовь — это не то, что ты находишь. Это то, что вырастает внутри тебя, когда рядом правильный человек.</p>
+</section>
+
+<footer>
+  <p style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:rgba(201,169,110,0.4); margin-bottom:0.5rem;">A &amp; L · 2027</p>
+  <p>© 2027 Свадьба Амира и Лейлы · <a href="https://t.me/WebFlow_TC">TC Digital</a></p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
